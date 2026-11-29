@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '<div class="field"><label for="opc-created-invite-code">新生成的开发者邀请码</label><input id="opc-created-invite-code" readonly="" value="3wZdz25FnV4pjfbWQmr4S_6l0Xd5WegVox4HrEw6CQE"><p class="fine-note">有效期至 10/6 23:45，兑换一次后失效。刷新页面后无法重新查看完整码。</p></div><button type="button" class="button quiet" data-market-action="copy-invite">复制邀请码</button>'
+- ''
+
+    at /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_navigation.cjs:281:12
+    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_navigation.cjs:42:49)
+    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_navigation.cjs:267:3

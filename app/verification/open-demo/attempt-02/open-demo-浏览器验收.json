@@ -1,0 +1,203 @@
+{
+  "passed": false,
+  "stage": "精选公开构图准确入案、保留排除与偏好、候选和 PNG 香笺",
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(png.readUInt32BE(16) >= 1000 && png.readUInt32BE(20) >= 1500)\n\n    at /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:257:5\n    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:67:49)\n    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:222:3",
+  "checks": [
+    {
+      "name": "免登录双端直达与三类消费者导航",
+      "passed": true
+    }
+  ],
+  "layouts": [],
+  "apiEvidence": [
+    {
+      "method": "GET",
+      "path": "/api/market",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/works",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/register",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/logout",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/redeem",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/invites",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/register",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/logout",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/redeem",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/invites",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "check": "公开构图有来源且未实闻",
+      "id": "07d0e784a3044b92b513357281eb283c",
+      "name": "松声涧语（演示）",
+      "sources": [
+        {
+          "title": "Cedarwood Oil Atlas Org",
+          "url": "https://www.iff.com/scent/lmr-compendium/cedarwood-oil-atlas-org/",
+          "locator": "Olfactive Description；Type of Extract；Processed Part"
+        },
+        {
+          "title": "Olibanum EO Cert 967844",
+          "url": "https://studio.dsm-firmenich.com/product/olibanum-eo-cert-pe-967844",
+          "locator": "Olfactive description；Technology；Extracted part"
+        }
+      ],
+      "roles": [
+        {
+          "name": "阿特拉斯雪松精油 IFF参照",
+          "role": "main",
+          "form": "essential_oil"
+        },
+        {
+          "name": "乳香精油 dsm参照",
+          "role": "accent",
+          "form": "essential_oil"
+        }
+      ]
+    },
+    {
+      "check": "公开构图有来源且未实闻",
+      "id": "4bbce13ff15e43928b48e92762e13276",
+      "name": "一盏辛温（演示）",
+      "sources": [
+        {
+          "title": "Clove Bud Oil Org",
+          "url": "https://www.iff.com/scent/lmr-compendium/clove-bud-oil-org/",
+          "locator": "Olfactive Description；Type of Extract；Processed Part"
+        },
+        {
+          "title": "Cedarwood Oil Atlas Org",
+          "url": "https://www.iff.com/scent/lmr-compendium/cedarwood-oil-atlas-org/",
+          "locator": "Olfactive Description；Type of Extract；Processed Part"
+        }
+      ],
+      "roles": [
+        {
+          "name": "丁香花蕾精油 IFF参照",
+          "role": "main",
+          "form": "essential_oil"
+        },
+        {
+          "name": "阿特拉斯雪松精油 IFF参照",
+          "role": "support",
+          "form": "essential_oil"
+        }
+      ]
+    },
+    {
+      "check": "公开构图有来源且未实闻",
+      "id": "f4486ccee2074d1c96dcf30caf21232a",
+      "name": "暮山紫（演示）",
+      "sources": [
+        {
+          "title": "Sandalwood Oil Australia",
+          "url": "https://www.givaudan.com/fragrance-beauty/fragrance-ingredients-business/natural-ingredients/sandalwood-oil-australia",
+          "locator": "Olfactive paragraph；General information"
+        },
+        {
+          "title": "Benzoin Resoid Siam",
+          "url": "https://www.iff.com/scent/lmr-compendium/benzoin-resoid-siam/",
+          "locator": "Olfactive Description；Extraction with ethyl alcohol；Gum-resin"
+        },
+        {
+          "title": "Clove Bud Oil Org",
+          "url": "https://www.iff.com/scent/lmr-compendium/clove-bud-oil-org/",
+          "locator": "Olfactive Description；Type of Extract；Processed Part"
+        }
+      ],
+      "roles": [
+        {
+          "name": "澳洲檀香精油 Givaudan参照",
+          "role": "main",
+          "form": "essential_oil"
+        },
+        {
+          "name": "暹罗安息香乙醇提取物 IFF参照",
+          "role": "support",
+          "form": "resinoid_extract"
+        },
+        {
+          "name": "丁香花蕾精油 IFF参照",
+          "role": "accent",
+          "form": "essential_oil"
+        }
+      ]
+    }
+  ],
+  "screenshots": [],
+  "errors": {
+    "pageerror": [],
+    "requestfailed": [],
+    "static404": [],
+    "unexpectedHTTP": [],
+    "server5xx": []
+  }
+}

@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /模拟支付完成/. Input:
+
+'已创建模拟订单'
+
+    at textIs (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:33:10)
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:452:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17)
+    at async purchase (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:90:3)
+    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:179:5
+    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:35:49)
+    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:176:3

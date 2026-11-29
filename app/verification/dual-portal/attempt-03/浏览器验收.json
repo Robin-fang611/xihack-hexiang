@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "stage": "创作者实体商品草稿、预览、上架、首页展示与撤下",
+  "error": "locator.fill: Error: strict mode violation: locator('#opc-title') resolved to 2 elements:\n    1) <h1 id=\"opc-title\">把你的作品带到案上</h1> aka getByRole('heading', { name: '把你的作品带到案上' })\n    2) <input required=\"\" name=\"title\" id=\"opc-title\" maxlength=\"100\" placeholder=\"用户会在市场中看到的名字\"/> aka getByRole('textbox', { name: '用户会在市场中看到的名字' })\n\nCall log:\n\u001b[2m  - waiting for locator('#opc-title')\u001b[22m\n\n    at /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:211:41\n    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:35:49)\n    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:206:3",
+  "results": [
+    "访客双端切换、无主调官方咨询、选材与多一点少一点",
+    "消费者购买付费插件、明确模拟支付、咨询与关联实体商品选购"
+  ],
+  "layouts": [],
+  "auxiliary": [],
+  "errors": {
+    "pageerror": [],
+    "static404": [],
+    "http404": [],
+    "server": [],
+    "requestfailed": []
+  },
+  "scope": "仅隔离临时演示库；失败结果未当作通过。"
+}

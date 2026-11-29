@@ -1,0 +1,16 @@
+{
+  "passed": false,
+  "stage": "访客双端切换、无主调官方咨询、选材与多一点少一点",
+  "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.main-nav [data-page=\"opc\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-page=\"opc\" aria-current=\"page\" data-portal=\"creator\" class=\"nav-button active\">创作者工作台</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    23 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at go (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:41:55)\n    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:158:5\n    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:35:49)\n    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:154:3",
+  "results": [],
+  "layouts": [],
+  "auxiliary": [],
+  "errors": {
+    "pageerror": [],
+    "static404": [],
+    "http404": [],
+    "server": [],
+    "requestfailed": []
+  },
+  "scope": "仅隔离临时演示库；失败结果未当作通过。"
+}

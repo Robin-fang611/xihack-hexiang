@@ -1,0 +1,64 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "name": "市场接口与权限",
+      "passed": true
+    },
+    {
+      "name": "真实浏览器双端闭环与布局",
+      "passed": false
+    },
+    {
+      "name": "运行源在验收期间一致",
+      "passed": true
+    }
+  ],
+  "checked_at": "2026-10-03T23:14:20.927413+08:00",
+  "source_sha256": {
+    "app/intent.py": "ae4977560d02bf26c8c60d4e86179e40d46b7acfb550f6dd576145cdad5b8577",
+    "app/marketplace.py": "23e8bb5a87662e4bef3471b6af6adef5d1ab34fad10aaf00b6154cdb799cd1cb",
+    "app/ocr.swift": "16672a6267d2d162850d13e0b2d3a467b4848b05c1d1ecdae715b8b18c20aeda",
+    "app/presets.json": "3256e6cc3770afebaa612e82e8002298566d4601be30333837bd07acf154731e",
+    "app/server.py": "eccfeca52380e3675c7e2b8956153c9021dd455e4c653f1620e02e9dba4dd916",
+    "app/services.py": "d059661b01010cc2b7d5f51193456ae4b936e1577094582cf96586e67f781e73",
+    "app/simulation.py": "0e72f80ec49df68b2c33025d7413ef6b1756b475c60f6e496cb553cf0d029549",
+    "app/static/app.js": "c8435cbd47a1285113172c46a16256c461623b90c77606dbc738ddcb0aa06c15",
+    "app/static/assets/夜间草案.svg": "b034a43ea966a681b6b272ab2028bcbd1ab97c68e78d8a050bf4c4865baa253c",
+    "app/static/assets/待客草案.svg": "9751df4a205811b0526c076a2e566092f29e9d0bb465e45e731302316fb0a7ca",
+    "app/static/assets/晨间草案.svg": "c983ae0e30566af2418651d1094ce673895583903ec4130bbffb30981feb725e",
+    "app/static/assets/香事案头.svg": "80e28fb7a0a87bd8855061babd2a665b389d98783cd257623fbc2493ee1e74db",
+    "app/static/index.html": "15c468e37330957b39ea65ae96c855a14ab97748cd0e5e2f98bb935d514a5627",
+    "app/static/modules/account.js": "be82fe068b0de1c61db58ea4739ca2eae923fba0d0df2a6b1b954d5a16f12e14",
+    "app/static/modules/card.js": "cce6136c207736ff40f352d6bc7875b03257944e3cf9815cdeea414df1401ac7",
+    "app/static/modules/coach.js": "6af4290feb6df5c4dac721915077cef18f4ca816393ac05e216d6b60d196decf",
+    "app/static/modules/core.js": "f499d934f3eb0610005069fe18eed72212eea20c20b60398a3cad41ff5d31cae",
+    "app/static/modules/draft.js": "4f46175e0be585f8984639abc75a04976fb1d355fb1a22031c732421eaed25b8",
+    "app/static/modules/home.js": "850fe31acee1d20257ef4dad430ae692c1b9f4e5e4965b7c99e6d2dbddec0102",
+    "app/static/modules/integration.js": "3c51d71850e0f534cc2a6670c234a461e34888daeae8335a7ed2ac9c56c51a28",
+    "app/static/modules/intent.js": "ac63be0eb8f29cc0d86c28514e22421a0c771838e07e3bf3a162c1acf4c9c5c9",
+    "app/static/modules/library.js": "63183fdb6bc889020a8f8cca31fee5e9b5c1678c0ec4a636a0103edf8ff3a4d9",
+    "app/static/modules/marketplace.js": "2bf46a74a151b167e49c09ecc6bbc84d1b309f7e467c32e1a3313383dfc82995",
+    "app/static/modules/navigation.js": "933c24d451f47f4f3a7fad7c318695791a6d10d5bb86c0fa029415ff4d384fa5",
+    "app/static/modules/products.js": "1e0bcf50e249dd240ce2ac6aad195a213a8103a9e95c7bd8fcedc5c28af76b28",
+    "app/static/modules/studio.js": "9210974fd7b9cd5cfbc3c4d6e8e03ee94b93d98d7439f1233aecc74f7251ab98",
+    "app/static/style.css": "b1ebc1f30d1a41c8cfa92b40c6725ee4946e4da2d8be6a95df1195f6a6a4745f",
+    "app/static/styles/base.css": "5d5cabef7af11fc255be8b846e1ce9ff236ae3215e29be24d2fd4b711f9cab5a",
+    "app/static/styles/components.css": "bcacb102c9a244a376d9a9cd60662997a0377ba6f535b469a2dd1edf364516bb",
+    "app/static/styles/intent.css": "cc432fe5e2669bb6d5c4ba9714892c524d185e727271c736a772a1231765bdeb",
+    "app/static/styles/iteration.css": "51d2a6cbbfb49424189d02361313a0f531f205b9dbeccd31a5107c9100310cf5",
+    "app/static/styles/layout.css": "cb828b819ca71c7f38ae4bf0e5be0c45266ce396f10562edc2944c62fda1e736",
+    "app/static/styles/marketplace.css": "6b58a6f670e3b95ad4cea5bf2a38b98ef07a9775989cf3f5bf5fba0c1f27dca1",
+    "app/static/styles/records-library.css": "e3b7344138558d3824966cc995d5b89ad1c1813c7d0d4d8a0ff71e19fb9b408d",
+    "app/static/styles/responsive.css": "d3b5fc9324fcfa2e463367dff60f381df0a58177eed6d7f8cdaf1e3915ee048f",
+    "app/static/styles/studio.css": "53416ec0989a85c0486c25c340f7cf31bddbcecb68566f4c4a5555e0cfbda247",
+    "app/static/styles/tokens.css": "772c44c00f9802785b1d35ab7519b5c000b5200be30048619e484558fb22d4b6",
+    "app/static/styles/作品.css": "000dc70026367dbf7b7080891fa327e997b645bea83f3ec0c487087d10bf6671",
+    "app/static/styles/接入.css": "95b380e070f7ced67b7b506ff30c5130b3fa7613a0196c9da53e88c9fe2f1f90",
+    "app/咨询插件示例.json": "483fc78fbe5c068bccdd165587b7ab519b380c8a587f3811a2222a46cb23e81a",
+    "知识库/复合调香规则.json": "ba181abe397226e76419684c89e4510f8565225064b9a51b838d8dc4f06ae7de",
+    "知识库/数字调香.py": "e1abaf5e1f78b158e09a3da2b738167e969aa8138ec7303eef197603aff69e40",
+    "知识库/知识条目.json": "a4dc5c4baca258132788a8a815ea04e25a3439d4cae331c053a491786878c7c9"
+  },
+  "scope": "隔离软件验收；不证明真实模型、气味、制造、实际支付、配送或生产部署"
+}

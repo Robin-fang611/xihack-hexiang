@@ -1,0 +1,8 @@
+{"check":"免登录双端直达与三类消费者导航","passed":true}
+{"check":"精选公开构图准确入案、保留排除与偏好、候选和 PNG 香笺","passed":true}
+{"check":"开发端新建结构化作品、白名单公开、消费者选用与撤下冲突保护","passed":true}
+{"check":"开发端插件上传、未审核上架拒绝、审核及上架","passed":true}
+{"check":"消费者付费咨询插件与实体商品模拟购买，不触发认证","passed":true}
+{"check":"双端私有资产隔离、权限伪造和同源校验","passed":true}
+{"check":"四尺寸真实布局：双端页面、香笺、支付和咨询对话框","passed":true}
+{"passed":true,"checks":7,"layoutChecks":36}

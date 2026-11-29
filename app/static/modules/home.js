@@ -1,6 +1,7 @@
 import { $, escapeHTML, list, forms, state, safeURL, api, empty, source, tags, niceText, sourceLink } from './core.js';
 
 export function renderHome() {
+  const productsNode = $('#home-products'); if (productsNode) productsNode.closest('section').hidden = !state.products.length && productsNode.dataset.hasMarketProducts === 'true';
   renderHomePresets();
   $('#home-products').innerHTML = state.products.length ? state.products.map(product => {
     const image = safeURL(product.image_url);

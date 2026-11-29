@@ -65,9 +65,27 @@ async function showControl(locator) {
 }
 async function go(page, name) {
   activePage = page;
-  await page.locator(`.main-nav [data-page="${name}"]`).click();
-  await page.locator('#page-' + name).waitFor({ state: 'visible' });
-  await nextRender(page);
+  const opc = ['opc', 'integration', 'manage'].includes(name);
+  const currentOPC = ['/opc', '/opc/'].includes(new URL(page.url()).pathname);
+  if (opc !== currentOPC) {
+    await page.waitForLoadState('networkidle');
+    await page.goto(opc ? `${base}/opc#opc` : `${base}/#home`, { waitUntil: 'networkidle' });
+    await page.locator('#opc-kind').waitFor({ state: 'attached' });
+  }
+  if (opc) await page.locator(`#opc-nav [data-page="${name}"]`).click();
+  else if (['home', 'shop', 'me'].includes(name)) await page.locator(`#consumer-bottom-nav [data-page="${name}"]`).click();
+  else if (name === 'studio') {
+    await page.locator('#consumer-bottom-nav [data-page="home"]').click();
+    await page.locator('#page-home [data-go="studio"]').first().click();
+  } else if (name === 'plugins') {
+    await page.locator('#consumer-bottom-nav [data-page="shop"]').click();
+    await page.locator('#page-shop .shop-tab-button[data-go="plugins"]').click();
+  } else if (['collection', 'library', 'orders'].includes(name)) {
+    await page.locator('#consumer-bottom-nav [data-page="me"]').click();
+    await page.locator(`#page-me .personal-link[data-go="${name}"]`).click();
+  } else throw new Error(`No visible navigation path for ${name}.`);
+  await page.locator(`#page-${name}`).waitFor({ state: 'visible' });
+  await page.waitForLoadState('networkidle');
 }
 async function getJSON(page, endpoint, method = 'GET', body) {
   return page.evaluate(async ({ endpoint, method, body }) => {
@@ -410,7 +428,22 @@ async function main() {
   assert.equal(savedCard.user_notes, changedWords, 'Saved design has obsolete user words');
   assert.ok(savedCard.excluded_ids.includes(excludedId), 'Saved design lost the exclusion');
   checkpoint('png-export', '最终双候选形成香笺，最新场景、原话及排除项保存一致，PNG 头与尺寸有效', { png, file: '香笺.png' });
-  await userPage.locator('#card-to-integration').click();
+  // The developer portal now requires an invitation; grant this isolated QA user
+  // through the real API before continuing the existing simulation regression.
+  await userPage.locator('#card-dialog > .close-dialog').click();
+  const inviteContext = await browser.newContext();
+  await inviteContext.request.get(base + '/api/session');
+  const adminLogin = await inviteContext.request.post(base + '/api/login', { headers: { Origin: base }, data: managerCredentials });
+  assert.equal(adminLogin.status(), 200);
+  const adminSession = await adminLogin.json();
+  const invitationResponse = await inviteContext.request.post(base + '/api/opc/invites', { headers: { Origin: base, 'X-CSRF-Token': adminSession.csrf_token }, data: {} });
+  assert.equal(invitationResponse.status(), 201);
+  const invitation = await invitationResponse.json(); secrets.push(invitation.code);
+  const granted = await getJSON(userPage, '/api/opc/redeem', 'POST', { code: invitation.code });
+  assert.equal(granted.status, 200); assert.equal(granted.data.user.role, 'user'); assert.equal(granted.data.user.opc_access, true);
+  await inviteContext.close();
+  await go(userPage, 'integration');
+  await userPage.locator('#integration-design').selectOption('current');
   await userPage.locator('#integration-scene').selectOption('reading');
   const handoff = await responseFor(userPage, '/api/simulation', 'POST', () => userPage.locator('#handoff-design').click());
   assert.equal(handoff.data.status, 'accepted', 'Wood-based card was rejected by the simulated reading space');

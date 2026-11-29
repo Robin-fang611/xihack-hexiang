@@ -1,0 +1,23 @@
+test_explicit_idempotent_seed_and_refusal_of_existing_private_data (test_marketplace.DemoSeedTest.test_explicit_idempotent_seed_and_refusal_of_existing_private_data) ... ok
+test_concurrent_revision_cannot_overwrite (test_marketplace.MarketHTTPTest.test_concurrent_revision_cannot_overwrite) ... ok
+test_csrf_origin_account_and_static_protection (test_marketplace.MarketHTTPTest.test_csrf_origin_account_and_static_protection) ... ok
+test_guest_official_and_free_consult (test_marketplace.MarketHTTPTest.test_guest_official_and_free_consult) ... ok
+test_invalid_values_and_consult_design (test_marketplace.MarketHTTPTest.test_invalid_values_and_consult_design) ... ok
+test_plugin_pending_purchase_paid_version_entitlement (test_marketplace.MarketHTTPTest.test_plugin_pending_purchase_paid_version_entitlement) ... ok
+test_products_works_links_and_withdrawal (test_marketplace.MarketHTTPTest.test_products_works_links_and_withdrawal) ... ok
+test_review_publish_edit_and_public_projection (test_marketplace.MarketHTTPTest.test_review_publish_edit_and_public_projection) ... ok
+test_revision_and_order_price_tampering (test_marketplace.MarketHTTPTest.test_revision_and_order_price_tampering) ... ok
+test_role_ownership_and_config_boundaries (test_marketplace.MarketHTTPTest.test_role_ownership_and_config_boundaries) ... ok
+test_concurrent_redemption_has_one_winner (test_opc_access.OPCAccessHTTPTest.test_concurrent_redemption_has_one_winner) ... ok
+test_consumer_purchase_and_private_consult_are_unchanged (test_opc_access.OPCAccessHTTPTest.test_consumer_purchase_and_private_consult_are_unchanged) ... ok
+test_every_producer_route_requires_actual_membership (test_opc_access.OPCAccessHTTPTest.test_every_producer_route_requires_actual_membership) ... ok
+test_expiry_csrf_origin_and_expected_identity (test_opc_access.OPCAccessHTTPTest.test_expiry_csrf_origin_and_expected_identity) ... ok
+test_independent_opc_route_contains_no_private_data (test_opc_access.OPCAccessHTTPTest.test_independent_opc_route_contains_no_private_data) ... ok
+test_normal_registration_and_forged_permissions (test_opc_access.OPCAccessHTTPTest.test_normal_registration_and_forged_permissions) ... ok
+test_single_use_invite_hash_storage_and_idempotent_retry (test_opc_access.OPCAccessHTTPTest.test_single_use_invite_hash_storage_and_idempotent_retry) ... ok
+test_demo_seed_upgrades_permissions_and_does_not_reset_invite (test_opc_access.OPCSeedTest.test_demo_seed_upgrades_permissions_and_does_not_reset_invite) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.711s
+
+OK

@@ -1,0 +1,10 @@
+locator.fill: Error: strict mode violation: locator('#opc-title') resolved to 2 elements:
+    1) <h1 id="opc-title">把你的作品带到案上</h1> aka getByRole('heading', { name: '把你的作品带到案上' })
+    2) <input required="" name="title" id="opc-title" maxlength="100" placeholder="用户会在市场中看到的名字"/> aka getByRole('textbox', { name: '用户会在市场中看到的名字' })
+
+Call log:
+[2m  - waiting for locator('#opc-title')[22m
+
+    at /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:211:41
+    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:35:49)
+    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:206:3

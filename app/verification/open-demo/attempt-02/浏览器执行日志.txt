@@ -1,0 +1,8 @@
+{"check":"免登录双端直达与三类消费者导航","passed":true}
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(png.readUInt32BE(16) >= 1000 && png.readUInt32BE(20) >= 1500)
+
+    at /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:257:5
+    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:67:49)
+    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:222:3

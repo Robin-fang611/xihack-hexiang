@@ -1,0 +1,917 @@
+{
+  "passed": false,
+  "stage": "开发者退出清除私有草稿和邀请信息，返回用户端只出现三底栏",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '<div class=\"field\"><label for=\"opc-created-invite-code\">新生成的开发者邀请码</label><input id=\"opc-created-invite-code\" readonly=\"\" value=\"3wZdz25FnV4pjfbWQmr4S_6l0Xd5WegVox4HrEw6CQE\"><p class=\"fine-note\">有效期至 10/6 23:45，兑换一次后失效。刷新页面后无法重新查看完整码。</p></div><button type=\"button\" class=\"button quiet\" data-market-action=\"copy-invite\">复制邀请码</button>'\n- ''\n\n    at /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_navigation.cjs:281:12\n    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_navigation.cjs:42:49)\n    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_navigation.cjs:267:3",
+  "results": [
+    "底部只有首页、选购、我的；子页面归属正确且四尺寸实际点击可用",
+    "我的页展示账号、真实保存的香笺、已购买插件与订单入口",
+    "访客 OPC 只登录；普通账号只激活；前端字段和注册权限伪造不能越权",
+    "审核者真实生成并复制72小时单次邀请码；普通注册账号验证后进入工作台",
+    "第二普通账号复用已兑邀请码被拒绝，保留输入且没有开发权限"
+  ],
+  "layouts": [
+    {
+      "width": 360,
+      "label": "home",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "studio",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "shop",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "plugins",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "me",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "collection",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "library",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "orders",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "home",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "studio",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "shop",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "plugins",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "me",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "collection",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "library",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "orders",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "home",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "studio",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "shop",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "plugins",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "me",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "collection",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "library",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "orders",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "home",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "studio",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "shop",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "plugins",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "me",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "collection",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "library",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "orders",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    }
+  ],
+  "auxiliary": [
+    {
+      "check": "私有作品 API 核验服务端开发权限",
+      "status": 403,
+      "code": "opc_access_required",
+      "error": "当前账号尚未开通开发者权限，请在 OPC 入口使用邀请码激活。"
+    },
+    {
+      "check": "客户端 role/opc_access 字段不能授权发布者 API",
+      "status": 403,
+      "code": "opc_access_required",
+      "error": "当前账号尚未开通开发者权限，请在 OPC 入口使用邀请码激活。"
+    },
+    {
+      "check": "普通账号不能生成邀请码",
+      "status": 403,
+      "code": "manager_required",
+      "error": "只有平台审核者可以审核插件。"
+    },
+    {
+      "check": "普通注册不能伪造管理员",
+      "status": 403,
+      "code": "manager_registration_forbidden",
+      "error": "普通注册不能取得管理者权限。"
+    },
+    {
+      "check": "普通注册不能注入开发权限",
+      "status": 400,
+      "code": "registration_permissions_forbidden",
+      "error": "普通注册只创建消费者账号，开发者权限须登录后在 OPC 入口激活。"
+    }
+  ],
+  "errors": {
+    "pageerror": [],
+    "http404": [],
+    "static404": [],
+    "server": [],
+    "requestfailed": []
+  }
+}

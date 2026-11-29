@@ -1,5 +1,49 @@
 # 本地软件接口契约
 
+## 当前免登录双端与作品展示
+
+最新本机演示显式开启 `--open-demo`。API通过 `X-App-Portal=consumer/opc` 选择固定演示身份与独立内存scope，session返回 `auth_mode=open_demo`；不使用登录cookie，不改原users角色、密码或已有资料。登录、注册、退出、邀请码接口均410/auth_disabled。仅允许本机及明确的演示目录；未开启此参数仍保留原认证，以下邀请制契约为可恢复的历史模式。
+
+GET `/api/works` 返回 `{works}`，bootstrap包含相同的安全作品投影。POST `/api/designs/{id}/publish|unpublish` 请求 `{expected_revision,public_note?}` 返回 `{design}`；开发端与owner校验，publication_revision从0起，旧版本409。公开内容重核构图和来源，不公开私人原话、原始偏好、锁定信息或附件；保存去重不因公开元数据改变而失效。作品标注未制作／实闻，不是可投料配方。
+
+
+## OPC邀请制与个人导航（2026-10-03最新反馈）
+
+账号登录／会话响应的 `user.opc_access` 由服务端开发资格表或真实manager角色计算，客户端传递角色或资格字段不能授权。资格、邀请码独立存在市场库，不改原用户角色表。市场供给读取和全部写操作要求OPC资格；消费者购买、订单、咨询、私人资料继续正常使用。
+
+- GET `/api/opc/access`：登录后返回实际开发权限。
+- POST `/api/opc/invites`：仅manager，`{expires_hours?}` →201 `{code,expires_at}`；默认72小时，随机一次性码只在创建时显示，数据库只存哈希。
+- POST `/api/opc/redeem`：登录者提交 `{code}` →200 `{user,opc_access:true}`；原子兑换、过期／复用拒绝，本人已兑换可幂等确认，原账号role保持user。
+
+三个接口沿用Origin、CSRF、Expected-User与有效会话复查；失败不改变资格。客户端消费页不请求供给mine/review；OPC独立页只有经核实资格者读取自己的供给，未开通仅显示登录或邀请码表单。
+
+## 双端市场增量（2026-10-03）
+
+本轮复用原账号和会话；用户端为 `/`，OPC 开发者端为独立 `/opc`。注册账号默认只有消费者权限；服务端核实开发资格后才可创建自己的市场内容，旧私人香品与旧管理者商品权限不变。平台审核须服务端可信 `manager`。市场持久化独立于原库，保存在同一隔离运行目录的 `marketplace.sqlite3`。
+
+市场字段为 `kind=plugin/product/work`、`title`、`summary`、`price_cents`（整数，单位分）、`facets`、`instructions`、`linked_product_ids`。插件为受控文字配置，不执行上传代码。公开投影不返回内部配置、审核意见和账号编号，关联仅显示仍公开的实体商品。
+
+| 调用 | 请求／返回 | 边界 |
+| --- | --- | --- |
+| GET `/api/market` | `{items,official_plugin}` | 只返回 approved 且 published 的公开条目 |
+| GET `/api/market/mine` | `{items,orders}` | 已开通OPC，仅本人供给内容 |
+| GET `/api/market/review` | `{items}` | 仅 manager 的待审插件队列 |
+| POST `/api/market/items` | 上述字段 → `{item}`，201 | 已开通OPC，新建本人私有草稿 |
+| PATCH `/api/market/items/{id}` | 字段及 `expected_revision` → `{item}` | 已开通OPC、本人、CAS；类型不能变；修改插件撤销公开并重审 |
+| POST `/api/market/items/{id}/submit` | `expected_revision` → `{item}` | 插件提交待审，须有咨询配置 |
+| POST `/api/market/items/{id}/review` | `expected_revision,decision=approve/reject,review_note` → `{item}` | manager，审核不代替作者发布 |
+| POST `/api/market/items/{id}/publish` | `expected_revision` → `{item}` | 本人；插件须审核通过 |
+| POST `/api/market/items/{id}/withdraw` | `expected_revision` → `{item}` | 本人撤下，公开列表与可用权益同步失效 |
+| GET `/api/market/orders` | `{orders}` | 仅本人，记录 mode=simulation |
+| POST `/api/market/orders` | `item_id,expected_revision` → `{order}`，201 | 价格从服务端读取，只接受当前公开商品／插件 |
+| POST `/api/market/orders/{id}/pay` | `{}` → `{order}` | 仅本人、版本仍有效；模拟支付可幂等重试 |
+| GET `/api/market/entitlements` | `{item_ids}` | 本人已模拟支付且仍公开、版本一致的插件 |
+| POST `/api/market/consult` | `plugin_id,question,design?` → `{answer,method,plugin,sources,products}` | official 免费；第三方免费可访客用，付费须有效本人权益；有设计时重核验 |
+
+市场 API 继续执行 Origin、写操作 CSRF、`X-Expected-User` 与会话有效性核对。越权 403／404，版本冲突 409；客户端保留正在编辑的字段。咨询 `method=local_knowledge_demo`，不是外部模型回答；原资料支持的解释、明确下一步与未知分开。
+
+本轮 `--seed-demo` 必须显式指定新数据目录，拒绝原 `.local` 与已有私人数据。固定演示账号仅写入该新目录，参见 README。原私有资料、商家外链和软件空间模拟的契约继续见下文。
+
 同源本地网页，JSON 请求和响应。角色为 `manager/user`，由服务端决定；会话用 HttpOnly、SameSite=Strict Cookie，`GET /api/session` 返回 `csrf_token`，修改类请求带 `X-CSRF-Token`。登录、注册与其他请求均校验本机来源。以下描述五轮迭代后的当前实现；原开发环境各轮已正式验收计轮，38 份运行源码下 36 项组合行为检查通过。公开验证摘录见 `verification/五轮公开验收.json`；本副本不包含原始完成收据目录。各阶段证据及验证范围见 [README](README.md)。
 
 本次公开副本还完成了一次独立完整复验：36 项组合行为、57 项模块检查及原有完整回归全部通过；38 份运行源码与原最终版逐字节一致。公开环境的一分钟计时在独立 Chrome 关闭约 63.47 秒后已后台自动停止，先核内部状态再请求 HTTP；可配置的验证工具指纹与结果见公开摘要的 public_copy_validation。

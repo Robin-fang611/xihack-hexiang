@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "stage": "消费者购买付费插件、明确模拟支付、咨询与关联实体商品选购",
+  "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /模拟支付完成/. Input:\n\n'已创建模拟订单'\n\n    at textIs (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:33:10)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async purchase (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:90:3)\n    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:179:5\n    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:35:49)\n    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:176:3",
+  "results": [
+    "访客双端切换、无主调官方咨询、选材与多一点少一点"
+  ],
+  "layouts": [],
+  "auxiliary": [],
+  "errors": {
+    "pageerror": [],
+    "static404": [],
+    "http404": [],
+    "server": [],
+    "requestfailed": []
+  },
+  "scope": "仅隔离临时演示库；失败结果未当作通过。"
+}

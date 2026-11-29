@@ -1,0 +1,391 @@
+{
+  "passed": false,
+  "stage": "四尺寸真实布局：双端页面、香笺、支付和咨询对话框",
+  "error": "locator.uncheck: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#excluded-materials input[type=checkbox]:checked').first()\u001b[22m\n\u001b[2m    - locator resolved to <input checked type=\"checkbox\" data-exclude=\"F01\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\u001b[2m    - locator resolved to <input checked type=\"checkbox\" data-exclude=\"F02\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:363:146\n    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:67:49)\n    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:361:3",
+  "checks": [
+    {
+      "name": "免登录双端直达与三类消费者导航",
+      "passed": true
+    },
+    {
+      "name": "精选公开构图准确入案、保留排除与偏好、候选和 PNG 香笺",
+      "passed": true
+    },
+    {
+      "name": "开发端新建结构化作品、白名单公开、消费者选用与撤下冲突保护",
+      "passed": true
+    },
+    {
+      "name": "开发端插件上传、未审核上架拒绝、审核及上架",
+      "passed": true
+    },
+    {
+      "name": "消费者付费咨询插件与实体商品模拟购买，不触发认证",
+      "passed": true
+    },
+    {
+      "name": "双端私有资产隔离、权限伪造和同源校验",
+      "passed": true
+    }
+  ],
+  "layouts": [],
+  "apiEvidence": [
+    {
+      "method": "GET",
+      "path": "/api/market",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/works",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/register",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/logout",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/redeem",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/invites",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/register",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/logout",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/redeem",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/invites",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "check": "公开构图有来源且未实闻",
+      "id": "0924b1815bb949f0a59837d479bf54c9",
+      "name": "暮山紫（演示）",
+      "sources": [
+        {
+          "title": "Sandalwood Oil Australia",
+          "url": "https://www.givaudan.com/fragrance-beauty/fragrance-ingredients-business/natural-ingredients/sandalwood-oil-australia",
+          "locator": "Olfactive paragraph；General information"
+        },
+        {
+          "title": "Benzoin Resoid Siam",
+          "url": "https://www.iff.com/scent/lmr-compendium/benzoin-resoid-siam/",
+          "locator": "Olfactive Description；Extraction with ethyl alcohol；Gum-resin"
+        },
+        {
+          "title": "Clove Bud Oil Org",
+          "url": "https://www.iff.com/scent/lmr-compendium/clove-bud-oil-org/",
+          "locator": "Olfactive Description；Type of Extract；Processed Part"
+        }
+      ],
+      "roles": [
+        {
+          "name": "澳洲檀香精油 Givaudan参照",
+          "role": "main",
+          "form": "essential_oil"
+        },
+        {
+          "name": "暹罗安息香乙醇提取物 IFF参照",
+          "role": "support",
+          "form": "resinoid_extract"
+        },
+        {
+          "name": "丁香花蕾精油 IFF参照",
+          "role": "accent",
+          "form": "essential_oil"
+        }
+      ]
+    },
+    {
+      "check": "公开构图有来源且未实闻",
+      "id": "8f13cd7144a44deaba86ce2a67f04f7f",
+      "name": "松声涧语（演示）",
+      "sources": [
+        {
+          "title": "Cedarwood Oil Atlas Org",
+          "url": "https://www.iff.com/scent/lmr-compendium/cedarwood-oil-atlas-org/",
+          "locator": "Olfactive Description；Type of Extract；Processed Part"
+        },
+        {
+          "title": "Olibanum EO Cert 967844",
+          "url": "https://studio.dsm-firmenich.com/product/olibanum-eo-cert-pe-967844",
+          "locator": "Olfactive description；Technology；Extracted part"
+        }
+      ],
+      "roles": [
+        {
+          "name": "阿特拉斯雪松精油 IFF参照",
+          "role": "main",
+          "form": "essential_oil"
+        },
+        {
+          "name": "乳香精油 dsm参照",
+          "role": "accent",
+          "form": "essential_oil"
+        }
+      ]
+    },
+    {
+      "check": "公开构图有来源且未实闻",
+      "id": "a8d15534fee14efabdcf9e5ba10c368b",
+      "name": "一盏辛温（演示）",
+      "sources": [
+        {
+          "title": "Clove Bud Oil Org",
+          "url": "https://www.iff.com/scent/lmr-compendium/clove-bud-oil-org/",
+          "locator": "Olfactive Description；Type of Extract；Processed Part"
+        },
+        {
+          "title": "Cedarwood Oil Atlas Org",
+          "url": "https://www.iff.com/scent/lmr-compendium/cedarwood-oil-atlas-org/",
+          "locator": "Olfactive Description；Type of Extract；Processed Part"
+        }
+      ],
+      "roles": [
+        {
+          "name": "丁香花蕾精油 IFF参照",
+          "role": "main",
+          "form": "essential_oil"
+        },
+        {
+          "name": "阿特拉斯雪松精油 IFF参照",
+          "role": "support",
+          "form": "essential_oil"
+        }
+      ]
+    },
+    {
+      "check": "actual downloaded PNG",
+      "width": 1080,
+      "height": 1200
+    },
+    {
+      "method": "GET",
+      "path": "/api/designs",
+      "portal": "opc",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/works",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "check": "公开构图有来源且未实闻",
+      "id": "8985ba192f224fcd81431fe03ecc8ef3",
+      "name": "浏览器公开构图 1791044112178",
+      "sources": [
+        {
+          "title": "Cedarwood Oil Atlas Org",
+          "url": "https://www.iff.com/scent/lmr-compendium/cedarwood-oil-atlas-org/",
+          "locator": "Olfactive Description；Type of Extract；Processed Part"
+        },
+        {
+          "title": "Olibanum EO Cert 967844",
+          "url": "https://studio.dsm-firmenich.com/product/olibanum-eo-cert-pe-967844",
+          "locator": "Olfactive description；Technology；Extracted part"
+        }
+      ],
+      "roles": [
+        {
+          "name": "阿特拉斯雪松精油 IFF参照",
+          "role": "main",
+          "form": "essential_oil"
+        },
+        {
+          "name": "乳香精油 dsm参照",
+          "role": "accent",
+          "form": "essential_oil"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/designs/8985ba192f224fcd81431fe03ecc8ef3/publish",
+      "portal": "opc",
+      "status": 409,
+      "code": "work_conflict"
+    },
+    {
+      "method": "GET",
+      "path": "/api/works",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/works",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/designs",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/market/items/ff0891b84f5045c5be81983a5b996ac5/publish",
+      "portal": "opc",
+      "status": 409,
+      "code": "plugin_review_required"
+    },
+    {
+      "method": "GET",
+      "path": "/api/market",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/market/orders",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/market/orders",
+      "portal": "opc",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/products",
+      "portal": "consumer",
+      "status": 201,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "portal": "opc",
+      "status": 200,
+      "code": null
+    },
+    {
+      "path": "/api/products/d35ad12e27de445a9dcc7f26b3df50f2/asset",
+      "portal": "opc",
+      "status": 404,
+      "check": "other portal cannot read private attachment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/market/items",
+      "portal": "consumer",
+      "status": 403,
+      "code": "opc_access_required"
+    },
+    {
+      "method": "POST",
+      "path": "/api/market/items",
+      "portal": "opc",
+      "status": 403,
+      "code": "csrf_rejected"
+    },
+    {
+      "method": "GET",
+      "path": "/api/market/mine",
+      "portal": "opc",
+      "status": 409,
+      "code": "session_changed"
+    },
+    {
+      "method": "GET",
+      "path": "/api/market",
+      "portal": "consumer",
+      "status": 403,
+      "code": "invalid_origin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/designs",
+      "portal": "opc",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/designs",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "screenshots": [
+    "public-work-desktop.png"
+  ],
+  "errors": {
+    "pageerror": [],
+    "requestfailed": [],
+    "static404": [],
+    "unexpectedHTTP": [],
+    "server5xx": []
+  }
+}

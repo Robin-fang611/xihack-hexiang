@@ -1,0 +1,9 @@
+{
+  "kind": "plugin",
+  "title": "我的选香咨询",
+  "summary": "为初次选香的人比较木质方向和相关商品，先了解资料，再决定想试闻什么。",
+  "price_cents": 1900,
+  "facets": ["woody"],
+  "instructions": "围绕木质方向解释材料资料；每次只建议调整一个方向，保留用户选择，不给出未经验证的投料比例。",
+  "linked_product_ids": []
+}

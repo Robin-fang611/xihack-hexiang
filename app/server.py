@@ -23,11 +23,13 @@ from datetime import datetime
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlparse, unquote, parse_qs
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
 
 from simulation import Simulator, SimulationError
+from marketplace import Marketplace, MarketError, OFFICIAL, setup_demo
+from showcase import public_works, change_work, seed_works, design_content
 
 ROOT = Path(__file__).resolve().parent
 MAX_FILE = 8 * 1024 * 1024
@@ -289,9 +291,31 @@ def read_upload(store, file):
 
 class AppServer(ThreadingHTTPServer):
     daemon_threads = True
-    def __init__(self, address, store, *, simulator=None):
+    def __init__(self, address, store, *, simulator=None, market=None, open_demo=False):
+        self.open_demo = bool(open_demo)
+        self.open_personas, self.open_sessions = {}, {}
+        if self.open_demo:
+            if address[0] not in ('127.0.0.1', 'localhost'):
+                raise ValueError('open demo must bind to IPv4 loopback')
+            if store.path.name == '.local' or not (store.path / '.market-demo-only').is_file():
+                raise ValueError('open demo requires an explicitly seeded isolated demo directory')
+            if market and market.path.resolve().parent != store.path.resolve():
+                raise ValueError('open demo Marketplace must belong to the isolated demo directory')
+            with store.db() as db:
+                for portal, username in (('consumer', 'demo_consumer'), ('opc', 'demo_creator')):
+                    row = db.execute('SELECT id,username,display_name,role FROM users WHERE username=?', (username,)).fetchone()
+                    if not row:
+                        raise ValueError('open demo personas are missing; explicitly seed the isolated directory first')
+                    # 仅显式演示模式中的内存身份；绝不修改原用户角色或密码。
+                    self.open_personas[portal] = {**dict(row), 'role': 'manager' if portal == 'opc' else 'user',
+                                                  'opc_access': portal == 'opc'}
+                    self.open_sessions[portal] = {'token': secrets.token_urlsafe(32), 'user_id': row['id'],
+                                                   'csrf': secrets.token_urlsafe(24), 'portal': portal}
         super().__init__(address, Handler)
         self.store = store
+        # 旧 .local 私人资料保持独立；默认市场库另建到相邻新目录。
+        market_path = ((store.path.parent / '.marketplace-demo') if store.path.name == '.local' else store.path)
+        self.market = market or Marketplace(market_path / 'marketplace.sqlite3')
         self.simulator = simulator or Simulator()
         self.simulations = self.simulator.entries
         self.sim_lock = self.simulator.lock
@@ -299,8 +323,15 @@ class AppServer(ThreadingHTTPServer):
         # 后台Timer只持有simulator.lock，不反向读取会话数据库。
         self.scope_lock = threading.RLock()
 
+    def scope_is_live(self, scope):
+        if self.open_demo:
+            return any(hmac.compare_digest(scope, value['token']) for value in self.open_sessions.values())
+        with self.store.db() as db:
+            return bool(db.execute('SELECT 1 FROM sessions WHERE token=? AND expires>?', (scope, time.time())).fetchone())
+
     def server_close(self):
         self.simulator.close()
+        self.open_sessions.clear()
         super().server_close()
 
 
@@ -337,6 +368,15 @@ class Handler(BaseHTTPRequestHandler):
     def session(self):
         if hasattr(self, '_session'):
             return self._session
+        if self.server.open_demo:
+            portal = self.headers.get('X-App-Portal')
+            if portal is None and re.fullmatch(r'/api/products/[a-f0-9]{32}/asset', urlparse(self.path).path):
+                portal = parse_qs(urlparse(self.path).query).get('demo_portal', ['consumer'])[0]
+            portal = portal or 'consumer'
+            if portal not in ('consumer', 'opc'):
+                raise Problem(400, '请选择用户端或开发端演示入口。', 'invalid_app_portal')
+            self._session = dict(self.server.open_sessions[portal])
+            return self._session
         cookies = SimpleCookie()
         try:
             cookies.load(self.headers.get('Cookie', ''))
@@ -359,11 +399,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def user(self, required=True):
         session = self.session()
+        if self.server.open_demo:
+            return dict(self.server.open_personas[session['portal']])
         with self.server.store.db() as db:
             row = db.execute('SELECT id,username,display_name,role FROM users WHERE id=?', (session['user_id'],)).fetchone()
         if not row and required:
             raise Problem(401, '请先登录后管理自己的香品。', 'login_required')
-        return dict(row) if row else None
+        if not row:
+            return None
+        user = dict(row)
+        user['opc_access'] = self.server.market.has_opc(user['id'], user['role'])
+        return user
 
     def csrf(self):
         token = self.headers.get('X-CSRF-Token', '')
@@ -386,8 +432,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def require_live_simulation_scope(self, scope):
         """在scope_lock内复查请求缓存的token，拒绝核验期间已撤销或过期的会话。"""
-        with self.server.store.db() as db:
-            live = db.execute('SELECT 1 FROM sessions WHERE token=? AND expires>?', (scope, time.time())).fetchone()
+        live = self.server.scope_is_live(scope)
         if not live:
             self.server.simulator.revoke(scope, note='旧会话已过期或撤销，软件模拟已停止。')
             raise Problem(409, '本次会话已过期或更改，请刷新后继续软件模拟。', 'session_changed')
@@ -406,6 +451,8 @@ class Handler(BaseHTTPRequestHandler):
     def product_view(self, product):
         result = {k: v for k, v in product.items() if k not in ('file_path', 'normalized_image_path', 'public_image_path', 'owner_id')}
         result['asset_url'] = f"/api/products/{product['id']}/asset" if product.get('file_path') else None
+        if result['asset_url'] and self.server.open_demo:
+            result['asset_url'] += '?demo_portal=' + self.session()['portal']
         return result
 
     def public_products(self):
@@ -461,7 +508,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if method != 'GET':
                 raise Problem(405, '不支持该操作。')
-            name = 'index.html' if path == '/' else path.lstrip('/')
+            name = 'index.html' if path in ('/', '/opc', '/opc/') else path.lstrip('/')
             if name.startswith('static/'):
                 name = name[len('static/'):]
             relative = Path(name)
@@ -476,7 +523,27 @@ class Handler(BaseHTTPRequestHandler):
             if (not allowed or '..' in relative.parts
                     or not static.is_relative_to(static_root) or not static.is_file()):
                 raise Problem(404, '页面不存在。')
-            self.send_bytes(200, static.read_bytes(), mimetypes.guess_type(name)[0] or 'text/plain')
+            body = static.read_bytes()
+            if path in ('/opc', '/opc/'):
+                # 只切换静态框架的初态；账号与供给权限仍由独立 API 核验。
+                html = body.decode('utf-8').replace('data-app="consumer"', 'data-app="opc"', 1)
+                def initial_tag(match, active=False, hidden=False):
+                    tag = match.group(0).replace('class="page active"', 'class="page"', 1)
+                    if active:
+                        tag = tag.replace('class="page"', 'class="page active"', 1)
+                    tag = re.sub(r'\s+hidden(?=[\s>])', '', tag)
+                    return tag[:-1] + (' hidden>' if hidden else '>')
+                html = re.sub(r'<section\b[^>]*\bid="page-home"[^>]*>',
+                              lambda match: initial_tag(match, hidden=True), html, count=1)
+                html = re.sub(r'<section\b[^>]*\bid="page-opc"[^>]*>',
+                              lambda match: initial_tag(match, active=True), html, count=1)
+                html = re.sub(r'<nav\b[^>]*\bid="consumer-bottom-nav"[^>]*>',
+                              lambda match: initial_tag(match, hidden=True), html, count=1)
+                html = re.sub(r'<nav\b[^>]*\bid="opc-nav"[^>]*>', initial_tag, html, count=1)
+                body = html.encode('utf-8')
+            if self.server.open_demo and name == 'index.html':
+                body = body.replace(b'<body ', b'<body data-auth-mode="open_demo" ', 1)
+            self.send_bytes(200, body, mimetypes.guess_type(name)[0] or 'text/plain')
         except Problem as exc:
             self.json({'error': exc.message, 'code': exc.code}, exc.status)
         except (ValueError, TypeError, KeyError) as exc:
@@ -488,7 +555,10 @@ class Handler(BaseHTTPRequestHandler):
     def api(self, method, path):
         import services
         store = self.server.store
-        if re.match(r'^/api/(products|designs|simulation)(?:/|$)', path):
+        if self.server.open_demo and path in ('/api/login', '/api/register', '/api/logout',
+                                               '/api/opc/redeem', '/api/opc/invites'):
+            raise Problem(410, '当前为双端直接体验演示，登录、注册和邀请码功能已关闭。', 'auth_disabled')
+        if re.match(r'^/api/(products|designs|simulation|market|opc)(?:/|$)', path):
             expected_user = self.headers.get('X-Expected-User')
             if expected_user is not None:
                 current_user = self.user(False)
@@ -496,11 +566,16 @@ class Handler(BaseHTTPRequestHandler):
                 if not hmac.compare_digest(str(expected_user), str(actual_user)):
                     raise Problem(409, '浏览器账号已在另一页更改，当前页的私人内容已暂停，请刷新后继续。', 'session_changed')
         if method == 'GET' and path == '/api/session':
-            self.json({'user': self.user(False), 'csrf_token': self.session()['csrf']})
+            self.json({'user': self.user(False), 'csrf_token': self.session()['csrf'],
+                       'auth_mode': 'open_demo' if self.server.open_demo else 'session'})
+            return
+        if method == 'GET' and path == '/api/works':
+            self.json({'works': public_works(store)})
             return
         if method == 'GET' and path == '/api/bootstrap':
-            self.json({**services.bootstrap_data(), 'products': self.public_products(),
-                       'app_name': '香笺', 'capabilities': {'ocr': store.ocr.exists(), 'documents': True},
+            self.json({**services.bootstrap_data(), 'products': self.public_products(), 'works': public_works(store),
+                       'app_name': '香笺', 'auth_mode': 'open_demo' if self.server.open_demo else 'session',
+                       'capabilities': {'ocr': store.ocr.exists(), 'documents': True, 'open_demo': self.server.open_demo},
                        'simulation_spaces': [{'id': 'reading', 'name': '阅读角', 'accepted_families': ['woody']},
                                              {'id': 'lobby', 'name': '民宿客厅', 'accepted_families': ['woody', 'balsamic']}]})
             return
@@ -544,6 +619,8 @@ class Handler(BaseHTTPRequestHandler):
                 if path == '/api/register':
                     if payload.get('role', 'user') != 'user':
                         raise Problem(403, '普通注册不能取得管理者权限。', 'manager_registration_forbidden')
+                    if {'opc_access', 'permissions', 'invite', 'invite_code', 'code'} & set(payload):
+                        raise Problem(400, '普通注册只创建消费者账号，开发者权限须登录后在 OPC 入口激活。', 'registration_permissions_forbidden')
                     if row:
                         raise Problem(409, '这个账号已存在，请登录。', 'username_exists')
                     user_id = uuid.uuid4().hex
@@ -556,6 +633,21 @@ class Handler(BaseHTTPRequestHandler):
             return
         if method in ('POST', 'PATCH'):
             self.csrf()
+        if re.match(r'^/api/(market|opc)(?:/|$)', path):
+            with self.server.scope_lock:
+                # 拒绝已经被登录/退出撤销的请求缓存身份，避免旧账号请求迟到写入。
+                scope = self.session()['token']
+                live = self.server.scope_is_live(scope)
+                if not live:
+                    raise Problem(409, '本次会话已过期或更改，请刷新后继续。', 'session_changed')
+                try:
+                    if path.startswith('/api/opc'):
+                        self.opc_api(method, path, payload)
+                    else:
+                        self.market_api(method, path, payload)
+                except MarketError as exc:
+                    raise Problem(exc.status, exc.message, exc.code) from exc
+            return
         if method == 'POST' and path == '/api/logout':
             scope = self.session()['token']
             with self.server.scope_lock:
@@ -611,6 +703,20 @@ class Handler(BaseHTTPRequestHandler):
             store.save_product(product, expected_revision=expected, public_image_source=public_image_source)
             self.json({'product': self.product_view(store.product(product_id))})
             return
+        work_action = re.fullmatch(r'/api/designs/([a-f0-9]{32})/(publish|unpublish)', path)
+        if method == 'POST' and work_action:
+            if self.server.open_demo and self.session()['portal'] != 'opc':
+                raise Problem(403, '作品发布请进入开发端。', 'opc_access_required')
+            with self.server.scope_lock:
+                if not self.server.scope_is_live(self.session()['token']):
+                    raise Problem(409, '本次会话已更改，请刷新后继续。', 'session_changed')
+                try:
+                    design = change_work(store, self.user(), self.server.market,
+                                         work_action.group(1), work_action.group(2), payload)
+                except MarketError as exc:
+                    raise Problem(exc.status, exc.message, exc.code) from exc
+            self.json({'design': design})
+            return
         if method == 'POST' and path == '/api/compose':
             self.json(services.compose_design(payload))
             return
@@ -636,14 +742,15 @@ class Handler(BaseHTTPRequestHandler):
                         saved_design = json.loads(row['data'])
                     except json.JSONDecodeError:
                         raise Problem(409, '已有香笺暂时无法读取，当前没有新增保存。', 'stored_design_invalid')
-                    if saved_design == design:
+                    if design_content(saved_design) == design:
                         existing = row
                         break
                 design_id = existing['id'] if existing else uuid.uuid4().hex
                 created_at = existing['created_at'] if existing else now()
                 if not existing:
                     db.execute('INSERT INTO designs VALUES(?,?,?,?)', (design_id, user['id'], dumps(design), created_at))
-            self.json({'design': {**design, 'id': design_id, 'created_at': created_at},
+            saved_response = json.loads(existing['data']) if existing else design
+            self.json({'design': {**saved_response, 'id': design_id, 'created_at': created_at},
                        'saved_existing': existing is not None}, 200 if existing else 201)
             return
         if method == 'POST' and path == '/api/match':
@@ -653,6 +760,62 @@ class Handler(BaseHTTPRequestHandler):
             self.simulation(payload)
             return
         raise Problem(404, '接口不存在。')
+
+    def opc_api(self, method, path, payload):
+        user = self.user()
+        market = self.server.market
+        if method == 'GET' and path == '/api/opc/access':
+            self.json({'opc_access': user['opc_access']})
+            return
+        if method == 'POST' and path == '/api/opc/redeem':
+            market.redeem_invite(user, payload)
+            user = self.user()
+            self.json({'user': user, 'opc_access': user['opc_access']})
+            return
+        if method == 'POST' and path == '/api/opc/invites':
+            self.json(market.create_invite(user, payload), 201)
+            return
+        raise Problem(404, '开发者权限接口不存在。')
+
+    def market_api(self, method, path, payload):
+        market = self.server.market
+        if method == 'GET' and path == '/api/market':
+            self.json({'items': market.public_items(), 'official_plugin': dict(OFFICIAL)})
+            return
+        if method == 'POST' and path == '/api/market/consult':
+            self.json(market.consult(self.user(False), payload))
+            return
+        user = self.user()
+        if self.server.open_demo and self.session()['portal'] != 'opc' and (
+                path in ('/api/market/mine', '/api/market/review') or path.startswith('/api/market/items')):
+            raise MarketError(403, '作品与商品管理请从独立开发端入口进入。', 'opc_access_required')
+        if method == 'GET' and path == '/api/market/mine':
+            self.json({'items': market.mine(user['id'], user=user), 'orders': market.orders(user['id'])})
+            return
+        if method == 'GET' and path == '/api/market/review':
+            self.json({'items': market.review_queue(user)})
+            return
+        if method == 'GET' and path == '/api/market/orders':
+            self.json({'orders': market.orders(user['id'])})
+            return
+        if method == 'GET' and path == '/api/market/entitlements':
+            self.json({'item_ids': market.entitlements(user['id'])})
+            return
+        if method == 'POST' and path == '/api/market/items':
+            self.json({'item': market.create(user, payload)}, 201)
+            return
+        item = re.fullmatch(r'/api/market/items/([a-f0-9]{32})(?:/(submit|publish|withdraw|review))?', path)
+        if item and ((method == 'PATCH' and not item.group(2)) or (method == 'POST' and item.group(2))):
+            self.json({'item': market.change(user, item.group(1), payload, item.group(2) or 'edit')})
+            return
+        if method == 'POST' and path == '/api/market/orders':
+            self.json({'order': market.create_order(user, payload)}, 201)
+            return
+        pay = re.fullmatch(r'/api/market/orders/([a-f0-9]{32})/pay', path)
+        if method == 'POST' and pay:
+            self.json({'order': market.pay(user, pay.group(1), payload)})
+            return
+        raise Problem(404, '市场接口不存在。')
 
     def simulation(self, payload):
         import services
@@ -688,7 +851,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=8870)
     parser.add_argument('--data-dir', type=Path, default=ROOT / '.local')
+    parser.add_argument('--seed-demo', action='store_true', help='仅在显式指定的新演示数据目录中填充模拟账号和商品')
+    parser.add_argument('--open-demo', action='store_true', help='仅在本机独立演示库中直接进入用户端与开发端，关闭登录注册')
     args = parser.parse_args()
+    explicit_data = any(value == '--data-dir' or value.startswith('--data-dir=') for value in sys.argv[1:])
+    if args.seed_demo and (not explicit_data or args.data_dir.resolve() == (ROOT / '.local').resolve()):
+        parser.error('--seed-demo 必须显式指定新的 --data-dir，不能使用原 .local')
+    if args.open_demo and (not explicit_data or args.data_dir.resolve().name == '.local' or
+                           (not args.seed_demo and not (args.data_dir.resolve() / '.market-demo-only').is_file())):
+        parser.error('--open-demo 必须显式指定独立演示 --data-dir，首次同时使用 --seed-demo；不能使用原 .local')
     store = Store(args.data_dir.resolve())
     if not store.ocr.exists() and sys.platform == 'darwin':
         try:
@@ -698,9 +869,21 @@ def main():
                 print('本机OCR暂不可用，照片可以上传并补充文字资料。')
         except Exception:
             print('本机OCR暂不可用，照片可以上传并补充文字资料。')
-    server = AppServer(('127.0.0.1', args.port), store)
+    if args.open_demo and args.seed_demo:
+        market = Marketplace(store.path / 'marketplace.sqlite3')
+        setup_demo(market, store)
+        server = AppServer(('127.0.0.1', args.port), store, market=market, open_demo=True)
+    else:
+        server = AppServer(('127.0.0.1', args.port), store, open_demo=args.open_demo)
+    if args.seed_demo and not args.open_demo:
+        setup_demo(server.market, store)
+    if args.open_demo:
+        seed_works(store, server.open_personas['opc'], server.market)
     print(f'香笺本机软件：http://127.0.0.1:{args.port}', flush=True)
-    print(f'管理者账号保存在：{store.path / "本机管理者账号.txt"}', flush=True)
+    if args.open_demo:
+        print(f'双端直接体验演示：http://127.0.0.1:{args.port}/opc（开发端）；登录与注册已关闭。', flush=True)
+    else:
+        print(f'管理者账号保存在：{store.path / "本机管理者账号.txt"}', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -45,6 +45,7 @@ export async function loadRecords() {
   state.records = result.products || []; state.savedDesigns = designs.designs || []; renderRecords(); renderSavedDesigns();
 }
 export function renderSavedDesigns() {
+  document.dispatchEvent(new Event('records:updated'));
   const container = $('#saved-designs'); if (!container) return;
   container.innerHTML = state.savedDesigns.length ? state.savedDesigns.map((item, index) => `<article class="record-card"><h3>${escapeHTML(item.name || item.design?.name || '未名')}</h3><p class="subtle">${escapeHTML(item.scenario || item.design?.scenario || '个人数字设计')} · 尚未实闻</p><button type="button" class="text-button" data-action="reopen-design" data-index="${index}">查看香笺 →</button></article>`).join('') : '<p class="fine-note">点“保存到我的香笺”，作品便会留在这里。</p>';
 }

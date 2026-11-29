@@ -5,7 +5,7 @@ export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char 
 export const list = value => Array.isArray(value) ? value : value == null || value === '' ? [] : [value];
 export const roles = { main: '主调', support: '支撑', accent: '点缀' };
 export const forms = { essential_oil: '精油', resinoid_extract: '树脂提取物', raw_resin: '原树脂', oleo_gum_resin: '油胶树脂', wood: '木材', dried_flower_bud: '干燥花蕾', burning_fumes: '燃烧烟气', unidentified_material: '身份待核对', incense: '线香 / 燃香', scent_bead: '香珠 / 香牌', sachet: '香包', perfume: '香水', diffuser: '扩香液', candle: '香薰蜡烛', other: '其他', unknown: '形态待补充' };
-export const state = { boot: null, user: null, csrf: '', page: 'home', library: 'materials', authMode: 'login', profiles: [], facets: {}, sources: [], products: [], records: [], savedDesigns: [], selectedMaterial: null, components: [], preferred: [], deemphasized: [], excluded: [], history: [], candidates: [], cardDesign: null, simulation: null, simulationConfirmed: false, logs: [], loading: false, accountVersion: 0, recordsRequest: 0, designRevision: 0, draftName: '', cardOrigin: '' };
+export const state = { boot: null, openDemo: false, works: [], user: null, csrf: '', page: 'home', portal: 'consumer', library: 'materials', authMode: 'login', profiles: [], facets: {}, sources: [], products: [], records: [], savedDesigns: [], selectedMaterial: null, components: [], preferred: [], deemphasized: [], excluded: [], history: [], candidates: [], cardDesign: null, simulation: null, simulationConfirmed: false, logs: [], loading: false, accountVersion: 0, recordsRequest: 0, designRevision: 0, draftName: '', cardOrigin: '' };
 
 export function safeURL(value, allowRelative = true) {
   if (!value || typeof value !== 'string') return '';
@@ -21,8 +21,8 @@ export function onUnauthorized(handler) { unauthorizedHandler = handler; }
 
 export async function api(path, { method = 'GET', body } = {}) {
   const accountVersion = state.accountVersion;
-  const headers = { Accept: 'application/json' };
-  if (/^\/api\/(products|designs|simulation)(?:\/|$)/.test(path)) headers['X-Expected-User'] = state.user?.id || 'guest';
+  const headers = { Accept: 'application/json', 'X-App-Portal': /^\/opc\/?$/.test(location.pathname) ? 'opc' : 'consumer' };
+  if (/^\/api\/(products|designs|simulation|market|opc)(?:\/|$)/.test(path)) headers['X-Expected-User'] = state.user?.id || 'guest';
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (method !== 'GET' && state.csrf) headers['X-CSRF-Token'] = state.csrf;
   let response;
@@ -36,7 +36,7 @@ export async function api(path, { method = 'GET', body } = {}) {
     if ((response.status === 401 || result.code === 'session_changed') && accountVersion === state.accountVersion && !['/api/login', '/api/register'].includes(path)) unauthorizedHandler();
     throw error;
   }
-  if (accountVersion !== state.accountVersion && /^\/api\/(products|designs|simulation)(?:\/|$)/.test(path)) {
+  if (accountVersion !== state.accountVersion && /^\/api\/(products|designs|simulation|market|opc)(?:\/|$)/.test(path)) {
     const error = new Error('账号已切换，本次响应不会写入当前案头。'); error.code = 'session_changed'; throw error;
   }
   return result;

@@ -1,0 +1,15 @@
+test_explicit_idempotent_seed_and_refusal_of_existing_private_data (test_marketplace.DemoSeedTest.test_explicit_idempotent_seed_and_refusal_of_existing_private_data) ... ok
+test_concurrent_revision_cannot_overwrite (test_marketplace.MarketHTTPTest.test_concurrent_revision_cannot_overwrite) ... ok
+test_csrf_origin_account_and_static_protection (test_marketplace.MarketHTTPTest.test_csrf_origin_account_and_static_protection) ... ok
+test_guest_official_and_free_consult (test_marketplace.MarketHTTPTest.test_guest_official_and_free_consult) ... ok
+test_invalid_values_and_consult_design (test_marketplace.MarketHTTPTest.test_invalid_values_and_consult_design) ... ok
+test_plugin_pending_purchase_paid_version_entitlement (test_marketplace.MarketHTTPTest.test_plugin_pending_purchase_paid_version_entitlement) ... ok
+test_products_works_links_and_withdrawal (test_marketplace.MarketHTTPTest.test_products_works_links_and_withdrawal) ... ok
+test_review_publish_edit_and_public_projection (test_marketplace.MarketHTTPTest.test_review_publish_edit_and_public_projection) ... ok
+test_revision_and_order_price_tampering (test_marketplace.MarketHTTPTest.test_revision_and_order_price_tampering) ... ok
+test_role_ownership_and_config_boundaries (test_marketplace.MarketHTTPTest.test_role_ownership_and_config_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.212s
+
+OK

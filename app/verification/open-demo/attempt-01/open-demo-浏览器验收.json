@@ -1,0 +1,101 @@
+{
+  "passed": false,
+  "stage": "免登录双端直达与三类消费者导航",
+  "error": "locator.innerText: Error: strict mode violation: locator('#opc-summary') resolved to 2 elements:\n    1) <section id=\"opc-summary\" class=\"opc-summary\">…</section> aka getByText('实体商品3咨询插件2已公开供给')\n    2) <textarea rows=\"3\" required=\"\" name=\"summary\" id=\"opc-summary\" maxlength=\"1200\" placeholder=\"适合谁，能够提供什么体验或产品\"></textarea> aka getByRole('textbox', { name: '适合谁，能够提供什么体验或产品' })\n\nCall log:\n\u001b[2m  - waiting for locator('#opc-summary')\u001b[22m\n\n    at /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:210:53\n    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:65:49)\n    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:198:3",
+  "checks": [],
+  "layouts": [],
+  "apiEvidence": [
+    {
+      "method": "GET",
+      "path": "/api/market",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/works",
+      "portal": "consumer",
+      "status": 200,
+      "code": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/register",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/logout",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/redeem",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/invites",
+      "portal": "consumer",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/register",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/logout",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/redeem",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/opc/invites",
+      "portal": "opc",
+      "status": 410,
+      "code": "auth_disabled"
+    }
+  ],
+  "screenshots": [],
+  "errors": {
+    "pageerror": [],
+    "requestfailed": [],
+    "static404": [],
+    "unexpectedHTTP": [],
+    "server5xx": []
+  }
+}

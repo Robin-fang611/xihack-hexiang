@@ -6,9 +6,13 @@ import { loadRecords, addUploadFields, uploadProduct, showRecord, editRecord, sh
 import { renderLibrary, showProfile, showKnowledge, setupLibrary, selectLibraryProfile } from './modules/library.js';
 import { openCard, renderCard, findMatches, downloadCard, saveCard, continueCard } from './modules/card.js';
 import { renderIntegrationOptions, handoff, renderSimulation, controlSimulation, confirmSimulation, setupSimulation } from './modules/integration.js';
-import { navigate } from './modules/navigation.js';
+import { navigate, renderPortal, isOPCPortal } from './modules/navigation.js';
 import { setupIntent } from './modules/intent.js';
 import { setupDraft, restoreDraft } from './modules/draft.js';
+import { setupMarketplace, renderMarketplaceAccess } from './modules/marketplace.js';
+import { setupStudioCoach } from './modules/coach.js';
+import { setupPersonalHub } from './modules/personal.js';
+import { setupWorks, refreshWorks, renderPublicWorks, useWork } from './modules/works.js';
 
 function forgetActiveAccount() {
   state.user = null; clearPrivateState(); renderAccount(); renderAuthRequirements(); renderSimulation(); renderHome();
@@ -25,7 +29,11 @@ async function verifyVisibleSession() {
     if (check !== sessionCheck || version !== state.accountVersion) return;
     if (current.user?.id !== state.user?.id) {
       forgetActiveAccount(); toast('浏览器账号已在另一页更改，当前页的私人内容已清除。请刷新后继续。');
-    } else state.csrf = current.csrf_token || state.csrf;
+    } else {
+      const accessChanged = Boolean(state.user.opc_access) !== Boolean(current.user.opc_access);
+      state.user = current.user; state.csrf = current.csrf_token || state.csrf;
+      if (accessChanged) document.dispatchEvent(new Event('opc:access-changed'));
+    }
   } catch { /* 私有接口仍独立校验身份；失联不猜测新账号。 */ }
 }
 window.addEventListener('focus', verifyVisibleSession);
@@ -43,6 +51,7 @@ document.addEventListener('click', async event => {
     message('#studio-message', `已选择「${button.dataset.scene}」，再挑一份主调开始。`); return;
   }
   const action = button?.dataset.action;
+  if (state.openDemo && ['login', 'logout'].includes(action)) return;
   if (action === 'login') { message('#auth-message', ''); openDialog('#auth-dialog'); }
   else if (action === 'logout') {
     await busy(button, '退出中…', async () => { try { await api('/api/logout', { method: 'POST' }); const session = await api('/api/session'); state.user = session.user; state.csrf = session.csrf_token || ''; clearPrivateState(); state.simulation = null; state.simulationConfirmed = false; state.logs = []; $('#integration-log').textContent = '尚未调用。'; renderAccount(); renderAuthRequirements(); renderSimulation(); renderHome(); if (state.page === 'manage') navigate('home'); toast('已退出，私人资料与当前浏览器草稿已清空。'); } catch (error) { toast(error.message); } });
@@ -52,6 +61,7 @@ document.addEventListener('click', async event => {
   else if (action === 'use-profile') selectLibraryProfile(button.dataset.id);
   else if (action === 'remove-role') { pushHistory(); state.components = state.components.filter(item => item.role !== button.dataset.role); resetCandidateView(); renderStudio(); }
   else if (action === 'toggle-facet') toggleFacet(button.dataset.group, button.dataset.key);
+  else if (action === 'use-work') useWork(button.dataset.id);
   else if (action === 'use-preset') {
     const preset = list(state.boot?.presets)[Number(button.dataset.index)]; if (!preset) return; pushHistory();
     const retainedExclusions = [...new Set([...state.excluded, ...list(preset.excluded_ids)])];
@@ -94,6 +104,7 @@ document.addEventListener('click', async event => {
 document.addEventListener('submit', async event => {
   const form = event.target;
   if (form.id === 'auth-form') {
+    if (state.openDemo) { event.preventDefault(); return; }
     event.preventDefault(); const values = new FormData(form); const button = $('#auth-submit');
     await busy(button, state.authMode === 'register' ? '正在创建账号…' : '正在登录…', async () => {
       try { const payload = { username: String(values.get('username')).trim(), password: values.get('password') }; if (state.authMode === 'register') payload.display_name = payload.username;
@@ -175,7 +186,13 @@ $('#open-auth')?.addEventListener('click', () => openDialog('#auth-dialog'));
 $$('dialog').forEach(dialog => dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } }));
 
 async function initialize() {
+  state.openDemo = document.body.dataset.authMode === 'open_demo';
   addUploadFields();
+  setupMarketplace();
+  setupPersonalHub();
+  setupWorks();
+  renderPortal();
+  setupStudioCoach();
   setupIntent();
   setupDraft();
   setupSimulation();
@@ -185,10 +202,19 @@ async function initialize() {
   $('#find-matches').addEventListener('click', event => findMatches(event.currentTarget));
   renderAuthRequirements(); $('#home-products').innerHTML = '<div class="loading">正在读取公开香品与材料资料…</div>';
   try {
-    const [boot, session] = await Promise.all([api('/api/bootstrap'), api('/api/session')]); state.boot = boot; state.profiles = boot.profiles || []; state.facets = boot.facets || {}; state.products = boot.products || [];
+    const [boot, session] = await Promise.all([api('/api/bootstrap'), api('/api/session')]); state.boot = boot; state.profiles = boot.profiles || []; state.facets = boot.facets || {}; state.products = boot.products || []; state.works = boot.works || [];
     state.sources = [...list(boot.sources), ...list(boot.knowledge?.sources)].filter((item, index, all) => all.findIndex(other => other.id === item.id) === index);
-    state.user = session.user; state.csrf = session.csrf_token || ''; restoreDraft(); renderAccount(); renderHome(); renderStudio(); renderLibrary(); renderIntegrationOptions(); renderSimulation(); renderAuthRequirements(); $('#data-version').textContent = '资料更新于 2026 年 10 月 3 日';
-    navigate(location.hash.slice(1) || 'home');
+    state.openDemo = session.auth_mode === 'open_demo'; state.user = session.user; state.csrf = session.csrf_token || '';
+    if (state.openDemo) { $('#auth-dialog').hidden = true; $('#opc-activation').hidden = true; }
+    restoreDraft(); renderAccount(); renderHome(); renderStudio(); renderLibrary(); renderIntegrationOptions(); renderSimulation(); renderAuthRequirements(); $('#data-version').textContent = '资料更新于 2026 年 10 月 3 日';
+    renderPublicWorks();
+    navigate(location.hash.slice(1) || (isOPCPortal() ? 'opc' : 'home'));
   } catch (error) { message('#connection-error', error.message, 'danger'); $('#home-products').innerHTML = empty('本地资料尚未连接', '请确认服务已启动，再刷新页面。当前不会展示虚构商品或伪造分析结果。'); }
 }
 initialize();
+document.addEventListener('account:changed', () => { renderPortal(); renderMarketplaceAccess(); });
+document.addEventListener('account:cleared', () => { renderPortal(); renderMarketplaceAccess(); });
+
+document.addEventListener('account:rendered', renderPortal);
+
+document.addEventListener('opc:access-changed', () => { renderAccount(); renderAuthRequirements(); renderPortal(); renderMarketplaceAccess(); });

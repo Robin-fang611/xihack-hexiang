@@ -1,0 +1,10 @@
+locator.innerText: Error: strict mode violation: locator('#opc-summary') resolved to 2 elements:
+    1) <section id="opc-summary" class="opc-summary">…</section> aka getByText('实体商品3咨询插件2已公开供给')
+    2) <textarea rows="3" required="" name="summary" id="opc-summary" maxlength="1200" placeholder="适合谁，能够提供什么体验或产品"></textarea> aka getByRole('textbox', { name: '适合谁，能够提供什么体验或产品' })
+
+Call log:
+[2m  - waiting for locator('#opc-summary')[22m
+
+    at /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:210:53
+    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:65:49)
+    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_open_demo.cjs:198:3

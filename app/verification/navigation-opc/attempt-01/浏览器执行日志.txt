@@ -1,0 +1,1 @@
+{"passed":true,"checks":7,"layoutChecks":40,"screenshots":["home-desktop.png","plugin-desktop.png","opc-desktop.png","consumer-mobile.png"],"errors":{"pageerror":[],"static404":[],"http404":[],"server":[],"requestfailed":[]}}

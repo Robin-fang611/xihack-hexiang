@@ -85,6 +85,7 @@ export function renderPalette() {
   updatePaletteControls();
   const presets = list(state.boot?.presets);
   $('#preset-list').innerHTML = presets.length ? presets.map((item, index) => `<div class="preset-card"><strong>${escapeHTML(item.name || item.title || `设计草案 ${index + 1}`)}</strong><p>${escapeHTML(item.description || item.intent || item.scenario || '项目拟定的数字构图，尚未实闻。')}</p><span class="subtle">设计意图 · 非古方复原</span><br><button type="button" class="text-button" data-action="use-preset" data-index="${index}">以此起稿 →</button></div>`).join('') : '<p class="fine-note">暂无已整理的设计草案。可以直接挑选材料开始。</p>';
+  $('#preset-list').insertAdjacentHTML('beforeend', list(state.works).map(work => `<div class="preset-card"><strong>${escapeHTML(work.name)}</strong><p>${escapeHTML(work.public_note || work.scenario || '')}</p><span class="subtle">创作者作品 · ${escapeHTML(work.creator_name)}</span><br><button type="button" class="text-button" data-action="use-work" data-id="${escapeHTML(work.id)}">以此起稿 →</button></div>`).join(''));
 }
 export function updatePaletteControls() {
   const palette = $('#profile-palette');

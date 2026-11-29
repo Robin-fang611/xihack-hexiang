@@ -2,6 +2,7 @@ import { $, escapeHTML, list, roles, forms, state, safeURL, api, toast, message,
 import { currentPayload, describeFailure, renderStudioProgress, pushHistory, resetCandidateView, renderStudio } from './studio.js';
 import { renderSavedDesigns } from './products.js';
 import { navigate } from './navigation.js';
+import { renderMarketRecommendations } from './marketplace.js';
 
 const savedSignatures = new Map();
 let saveRequest = 0;
@@ -78,7 +79,7 @@ export function renderCard() {
 }
 export async function saveCard(button = $('#save-card')) {
   if (!state.cardDesign) return;
-  if (!state.user) { message('#card-save-status', '登录后才能保存到我的香笺。PNG 可以现在直接下载。'); openDialog('#auth-dialog'); return; }
+  if (!state.user) { message('#card-save-status', state.openDemo ? '入口尚未加载完成，请稍后重试。PNG 可以直接下载。' : '登录后才能保存到我的香笺。PNG 可以现在直接下载。'); if (!state.openDemo) openDialog('#auth-dialog'); return; }
   const design = snapshotCard();
   const key = signature(design);
   if (alreadySaved(design)) { messageSignature = key; message('#card-save-status', '这份香笺已经保存在你的账号里。', 'success'); refreshSaveButton(); return; }
@@ -127,17 +128,20 @@ export function wrapCanvasText(context, text, maxWidth) {
 }
 export async function findMatches(button) {
   if (!state.cardDesign) return;
-  const requestedDesign = state.cardDesign;
+  const requestedDesign = state.cardDesign; const accountVersion = state.accountVersion;
   await busy(button, '正在查找…', async () => {
     try {
-      const result = await api('/api/match', { method: 'POST', body: { design: state.cardDesign } });
-      if (requestedDesign !== state.cardDesign) return;
-      const matches = list(result.matches);
+      const results = await Promise.allSettled([api('/api/match', { method: 'POST', body: { design: requestedDesign } }), api('/api/market/consult', { method: 'POST', body: { plugin_id: 'official', question: '根据这份作品比较可以选购的现成香品。', design: payloadFor(requestedDesign) } })]);
+      if (requestedDesign !== state.cardDesign || accountVersion !== state.accountVersion) return;
+      const matches = results[0].status === 'fulfilled' ? list(results[0].value.matches) : [];
+      const marketHTML = results[1].status === 'fulfilled' ? renderMarketRecommendations(results[1].value.products) : '';
       $('#card-matches').innerHTML = matches.length ? matches.slice(0, 4).map(match => {
         const product = match.product || {};
         return `<article class="matched-product"><div class="panel-heading"><strong>${escapeHTML(product.name || '未命名香品')}</strong><span class="subtle">${escapeHTML(forms[product.form] || product.form || '形态待补充')}</span></div><div>${tags(match.matched_families || match.display_families)}</div><p>${escapeHTML(list(match.reasons).map(niceText).join(' '))}</p><p class="fine-note">${escapeHTML(list(match.unknowns).map(niceText).join('；'))}</p>${safeURL(product.purchase_url, false) ? `<a class="button secondary" href="${escapeHTML(safeURL(product.purchase_url, false))}" target="_blank" rel="noopener noreferrer">前往商家查看 ↗</a>` : '<span class="status-pill pending">购买入口待补充</span>'}</article>`;
       }).join('') : '<p class="fine-note">目前首页没有资料方向相近的公开商品。你的设计可以继续保存，不会为匹配而取消排除项。</p>';
-    } catch (error) { $('#card-matches').innerHTML = `<div class="notice danger">${escapeHTML(error.message)}</div>`; }
+      if (marketHTML) $('#card-matches').innerHTML = marketHTML + (matches.length ? $('#card-matches').innerHTML : '');
+      for (const result of results) if (result.status === 'rejected') $('#card-matches').insertAdjacentHTML('beforeend', `<p class="notice danger">${escapeHTML(result.reason.message)}</p>`);
+    } catch (error) { if (requestedDesign === state.cardDesign && accountVersion === state.accountVersion) $('#card-matches').innerHTML = `<div class="notice danger">${escapeHTML(error.message)}</div>`; }
   });
 }
 export async function downloadCard(button) {

@@ -31,9 +31,27 @@ async function frames(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 async function go(page, name) {
-  await page.locator(`.main-nav [data-page="${name}"]`).click();
+  const opc = ['opc', 'integration', 'manage'].includes(name);
+  const currentOPC = ['/opc', '/opc/'].includes(new URL(page.url()).pathname);
+  if (opc !== currentOPC) {
+    await page.waitForLoadState('networkidle');
+    await page.goto(opc ? `${base}/opc#opc` : `${base}/#home`, { waitUntil: 'networkidle' });
+    await page.locator('#opc-kind').waitFor({ state: 'attached' });
+  }
+  if (opc) await page.locator(`#opc-nav [data-page="${name}"]`).click();
+  else if (['home', 'shop', 'me'].includes(name)) await page.locator(`#consumer-bottom-nav [data-page="${name}"]`).click();
+  else if (name === 'studio') {
+    await page.locator('#consumer-bottom-nav [data-page="home"]').click();
+    await page.locator('#page-home [data-go="studio"]').first().click();
+  } else if (name === 'plugins') {
+    await page.locator('#consumer-bottom-nav [data-page="shop"]').click();
+    await page.locator('#page-shop .shop-tab-button[data-go="plugins"]').click();
+  } else if (['collection', 'library', 'orders'].includes(name)) {
+    await page.locator('#consumer-bottom-nav [data-page="me"]').click();
+    await page.locator(`#page-me .personal-link[data-go="${name}"]`).click();
+  } else throw new Error(`No visible navigation path for ${name}.`);
   await page.locator(`#page-${name}`).waitFor({ state: 'visible' });
-  await frames(page);
+  await page.waitForLoadState('networkidle');
 }
 async function showAdjustments(page) {
   const opened = await page.locator('#studio-adjustments').evaluate(node => node.open);

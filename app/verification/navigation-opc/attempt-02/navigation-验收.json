@@ -1,0 +1,1363 @@
+{
+  "passed": true,
+  "results": [
+    "底部只有首页、选购、我的；子页面归属正确且四尺寸实际点击可用",
+    "我的页展示账号、真实保存的香笺、已购买插件与订单入口",
+    "访客 OPC 只登录；普通账号只激活；前端字段和注册权限伪造不能越权",
+    "审核者真实生成并复制72小时单次邀请码；普通注册账号验证后进入工作台",
+    "第二普通账号复用已兑邀请码被拒绝，保留输入且没有开发权限",
+    "开发者退出清除私有草稿和邀请信息，返回用户端只出现三底栏",
+    "服务器 /opc 和 /opc/ 初始 HTML 已是独立 OPC 页面",
+    "四尺寸我的、选购、激活页和授权工作台，以及订单弹窗均无底栏遮挡"
+  ],
+  "layouts": [
+    {
+      "width": 360,
+      "label": "home",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "studio",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "shop",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "plugins",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "me",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "collection",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "library",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "orders",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "home",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "studio",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "shop",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "plugins",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "me",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "collection",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "library",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "orders",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "home",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "studio",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "shop",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "plugins",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "me",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "collection",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "library",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "orders",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "home",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "studio",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "home"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "shop",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "plugins",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "me",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "collection",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "library",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "orders",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "普通账号 OPC 激活",
+      "app": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "nav": null,
+      "headerPortal": false,
+      "opcVisible": true,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "授权 OPC 工作台",
+      "app": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "nav": null,
+      "headerPortal": false,
+      "opcVisible": true,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "我的资产",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "选购",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 360,
+      "label": "模拟选购弹窗",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 360,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "普通账号 OPC 激活",
+      "app": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "nav": null,
+      "headerPortal": false,
+      "opcVisible": true,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "授权 OPC 工作台",
+      "app": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "nav": null,
+      "headerPortal": false,
+      "opcVisible": true,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "我的资产",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "选购",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 390,
+      "label": "模拟选购弹窗",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 390,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "普通账号 OPC 激活",
+      "app": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "nav": null,
+      "headerPortal": false,
+      "opcVisible": true,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "授权 OPC 工作台",
+      "app": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "nav": null,
+      "headerPortal": false,
+      "opcVisible": true,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "我的资产",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "选购",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 768,
+      "label": "模拟选购弹窗",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 768,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "普通账号 OPC 激活",
+      "app": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "nav": null,
+      "headerPortal": false,
+      "opcVisible": true,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "授权 OPC 工作台",
+      "app": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "nav": null,
+      "headerPortal": false,
+      "opcVisible": true,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "我的资产",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "me"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "选购",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    },
+    {
+      "width": 1440,
+      "label": "模拟选购弹窗",
+      "app": "consumer",
+      "overflow": false,
+      "wideFields": [],
+      "nav": {
+        "position": "fixed",
+        "left": 0,
+        "right": 1440,
+        "bottom": 900,
+        "height": 76,
+        "count": 3,
+        "heights": [
+          63,
+          63,
+          63
+        ],
+        "active": [
+          "shop"
+        ]
+      },
+      "headerPortal": false,
+      "opcVisible": false,
+      "dialogOverlap": [],
+      "dialogOverflow": []
+    }
+  ],
+  "auxiliary": [
+    {
+      "check": "私有作品 API 核验服务端开发权限",
+      "status": 403,
+      "code": "opc_access_required",
+      "error": "当前账号尚未开通开发者权限，请在 OPC 入口使用邀请码激活。"
+    },
+    {
+      "check": "客户端 role/opc_access 字段不能授权发布者 API",
+      "status": 403,
+      "code": "opc_access_required",
+      "error": "当前账号尚未开通开发者权限，请在 OPC 入口使用邀请码激活。"
+    },
+    {
+      "check": "普通账号不能生成邀请码",
+      "status": 403,
+      "code": "manager_required",
+      "error": "只有平台审核者可以审核插件。"
+    },
+    {
+      "check": "普通注册不能伪造管理员",
+      "status": 403,
+      "code": "manager_registration_forbidden",
+      "error": "普通注册不能取得管理者权限。"
+    },
+    {
+      "check": "普通注册不能注入开发权限",
+      "status": 400,
+      "code": "registration_permissions_forbidden",
+      "error": "普通注册只创建消费者账号，开发者权限须登录后在 OPC 入口激活。"
+    },
+    {
+      "check": "/opc 初始页面分离",
+      "app": "opc",
+      "homeHidden": true,
+      "opcHidden": false,
+      "opcActive": true,
+      "consumerHidden": true,
+      "opcNavHidden": false
+    },
+    {
+      "check": "/opc/ 初始页面分离",
+      "app": "opc",
+      "homeHidden": true,
+      "opcHidden": false,
+      "opcActive": true,
+      "consumerHidden": true,
+      "opcNavHidden": false
+    }
+  ],
+  "errors": {
+    "pageerror": [],
+    "http404": [],
+    "static404": [],
+    "server": [],
+    "requestfailed": []
+  },
+  "screenshots": [
+    "navigation-mobile.png",
+    "my-desktop.png",
+    "opc-activation.png"
+  ],
+  "visualReview": "待主执行者审阅截图；几何检查不能替代美术验收。",
+  "scope": "同一隔离演示库、五个独立浏览器上下文、真实 UI 登录/注册/邀请码/保存与模拟购买；预期403/400由独立HTTP断言记录。无正式账号、真实支付或部署。"
+}

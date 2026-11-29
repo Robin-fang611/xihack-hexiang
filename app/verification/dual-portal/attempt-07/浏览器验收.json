@@ -1,0 +1,39 @@
+{
+  "passed": false,
+  "stage": "退出清理创作者私有表单、预览内容、咨询草稿与切换账号状态",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'QA_PRIVATE_INPUT_1791040687493'\n- ''\n\n    at /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:283:12\n    at async step (/Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:35:49)\n    at async /Users/onebilion/Documents/Codex/exports/xihack-hexiang-public/app/qa_marketplace.cjs:274:3",
+  "results": [
+    "访客双端切换、无主调官方咨询、选材与多一点少一点",
+    "消费者购买付费插件、明确模拟支付、咨询与关联实体商品选购",
+    "创作者实体商品草稿、预览、上架、首页展示与撤下",
+    "JSON 配置导入、插件提交审核、独立审核者通过与作者上架",
+    "插件修改撤下并重新审核；原版本购买权益不能用于新版本"
+  ],
+  "layouts": [],
+  "auxiliary": [
+    {
+      "check": "未上架的修改版本拒绝旧订单咨询（独立 HTTP 断言）",
+      "status": 404,
+      "body": {
+        "error": "未找到可访问的市场条目。",
+        "code": "market_item_not_found"
+      }
+    },
+    {
+      "check": "重新审核上架的新版本拒绝旧版本权益（独立 HTTP 断言）",
+      "status": 403,
+      "body": {
+        "error": "请先完成这个版本插件的模拟购买。",
+        "code": "plugin_payment_required"
+      }
+    }
+  ],
+  "errors": {
+    "pageerror": [],
+    "static404": [],
+    "http404": [],
+    "server": [],
+    "requestfailed": []
+  },
+  "scope": "仅隔离临时演示库；失败结果未当作通过。"
+}

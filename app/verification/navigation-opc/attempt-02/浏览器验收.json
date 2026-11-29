@@ -1,0 +1,367 @@
+{
+  "passed": true,
+  "results": [
+    "访客底部三类导航与独立 OPC 入口、无主调官方咨询、选材与偏好调整",
+    "消费者购买付费插件、明确模拟支付、咨询与关联实体商品选购",
+    "创作者实体商品草稿、预览、上架、首页展示与撤下",
+    "JSON 配置导入、插件提交审核、独立审核者通过与作者上架",
+    "插件修改撤下并重新审核；原版本购买权益不能用于新版本",
+    "退出清理创作者私有表单、预览内容、咨询草稿与切换账号状态",
+    "360 / 390 / 768 / 1440 页面和交易、咨询、预览弹窗可操作且无横向溢出"
+  ],
+  "layouts": [
+    {
+      "width": 360,
+      "label": "home",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 360,
+      "label": "plugins",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 360,
+      "label": "shop",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 360,
+      "label": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 360,
+      "label": "studio",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 360,
+      "label": "orders",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 360,
+      "label": "card-dialog-with-market-recommendations",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 360,
+      "label": "checkout-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 360,
+      "label": "consult-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 360,
+      "label": "market-preview-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 390,
+      "label": "home",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 390,
+      "label": "plugins",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 390,
+      "label": "shop",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 390,
+      "label": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 390,
+      "label": "studio",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 390,
+      "label": "orders",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 390,
+      "label": "card-dialog-with-market-recommendations",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 390,
+      "label": "checkout-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 390,
+      "label": "consult-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 390,
+      "label": "market-preview-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 768,
+      "label": "home",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 768,
+      "label": "plugins",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 768,
+      "label": "shop",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 768,
+      "label": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 768,
+      "label": "studio",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 768,
+      "label": "orders",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 768,
+      "label": "card-dialog-with-market-recommendations",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 768,
+      "label": "checkout-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 768,
+      "label": "consult-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 768,
+      "label": "market-preview-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 1440,
+      "label": "home",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 1440,
+      "label": "plugins",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 1440,
+      "label": "shop",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 1440,
+      "label": "opc",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 1440,
+      "label": "studio",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 1440,
+      "label": "orders",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 1440,
+      "label": "card-dialog-with-market-recommendations",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 1440,
+      "label": "checkout-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 1440,
+      "label": "consult-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    },
+    {
+      "width": 1440,
+      "label": "market-preview-dialog",
+      "overflow": false,
+      "wideFields": [],
+      "dialogOverflow": [],
+      "smallTargets": []
+    }
+  ],
+  "auxiliary": [
+    {
+      "check": "未上架的修改版本拒绝旧订单咨询（独立 HTTP 断言）",
+      "status": 404,
+      "body": {
+        "error": "未找到可访问的市场条目。",
+        "code": "market_item_not_found"
+      }
+    },
+    {
+      "check": "重新审核上架的新版本拒绝旧版本权益（独立 HTTP 断言）",
+      "status": 403,
+      "body": {
+        "error": "请先完成这个版本插件的模拟购买。",
+        "code": "plugin_payment_required"
+      }
+    }
+  ],
+  "errors": {
+    "pageerror": [],
+    "static404": [],
+    "http404": [],
+    "server": [],
+    "requestfailed": []
+  },
+  "screenshots": [
+    "home-desktop.png",
+    "plugin-desktop.png",
+    "opc-desktop.png",
+    "consumer-mobile.png"
+  ],
+  "visualReview": "待主执行者逐张审阅；浏览器几何检查不代表美术验收。",
+  "scope": "隔离临时库、真实 Chrome 和实际 UI 点击；本地配置咨询、模拟订单与支付，无真实扣款、发货、外部模型或气味验证。"
+}
